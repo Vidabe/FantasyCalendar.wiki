@@ -60,5 +60,7 @@ Here is a full example
 
 \PrintFantasyCalendarYear{417}{} %% Print year 417
 
-\end{document}```
+\end{document}
+```
 
+!(example-calendar-1)
