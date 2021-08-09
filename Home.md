@@ -2,7 +2,7 @@ Welcome to the FantasyCalendar wiki!
 
 See the sidebar for navigation info!
 
-# ToC
+# Table of Contents
 
 1. **[Quick Start](https://github.com/Vidabe/FantasyCalendar/wiki/Quick-Start)**
 
