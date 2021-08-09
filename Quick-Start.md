@@ -63,4 +63,4 @@ Here is a full example
 \end{document}
 ```
 
-!(example-calendar-1)
+![](https://github.com/Vidabe/FantasyCalendar/blob/main/example-calendar-1.pdf)
