@@ -67,6 +67,12 @@ Here is a full example
 
 [The result can be seen here.](https://github.com/Vidabe/FantasyCalendar/blob/main/example-calendar-1.pdf). 
 
+
+## Examples
+
+The code region contains a lot of examples for e.g. [DnD5e](https://github.com/Vidabe/FantasyCalendar/blob/main/DnD5e.tex), [a fantasy calendar](https://github.com/Vidabe/FantasyCalendar/blob/main/Fantasy1.tex), [a warhammer 40k one](https://github.com/Vidabe/FantasyCalendar/blob/main/40k.tex), a [Klingon](https://github.com/Vidabe/FantasyCalendar/blob/main/Klingon.tex) and even [our own calendar](https://github.com/Vidabe/FantasyCalendar/blob/main/Greorgian.tex).
+
+
 ## Box customization
 The boxes try to use the whole space available in textwidth and textheight. The box width can be changed by the
 option `box width=dimension` (e.g. `box width=3cm`), the height by `box height=dimension` (e.g. `box height=2.5cm`). 
