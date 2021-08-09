@@ -65,7 +65,7 @@ Here is a full example
 
 
 
-[The result can be seen here.](https://github.com/Vidabe/FantasyCalendar/blob/main/example-calendar-1.pdf). 
+[The result can be seen here](https://github.com/Vidabe/FantasyCalendar/blob/main/example-calendar-1.pdf). 
 
 
 ## Examples
