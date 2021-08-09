@@ -26,7 +26,7 @@ here is an example:
 \FantasyCalendarAddDays{Day-A, Day-B, ..., Day-N} %% First weekday is called 'Day-A', second is 'Day-B', etc.
 ```
 
-The easiest way to print a whole year is to use `\PrintFantasyCalendarYear{year}{optional-if-statements}`. 
+The easiest way to print a whole year is to use `\PrintFantasyCalendarYear[optional arguments]{year}{optional-if-statements}`. 
 To print the whole year 417 just write
 
 ```
@@ -65,4 +65,17 @@ Here is a full example
 
 
 
-[The result can be seen here.](https://github.com/Vidabe/FantasyCalendar/blob/main/example-calendar-1.pdf)
+[The result can be seen here.](https://github.com/Vidabe/FantasyCalendar/blob/main/example-calendar-1.pdf). 
+
+## Box customization
+The boxes try to use the whole space available in textwidth and textheight. The box width can be changed by the
+option `box width=dimension` (e.g. `box width=3cm`), the height by `box height=dimension` (e.g. `box height=2.5cm`). 
+To set both at once use `box size=dimension`. `dimension` can also be replaced by the key-word `fit`; using
+`box width=fit` tells the boxes to make use of the available textwidth; same goes for `box height=fit` (using available textheight); `box size=fit` is the same as `box height=fit, box width=fit` and is the default for `\PrintFantasyCalendarYear`. The option `box size` also allows the value `fit-square`; which tries to fit at least
+one of the dimensions to the available space and shrinks the other down in order to make square boxes. Example:
+
+```
+\PrintFantasyCalendarYear[box size=fit-square]{417}{} %% Print year 417
+```
+
+This can look a bit awkward so it isn't the default.
