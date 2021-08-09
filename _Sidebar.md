@@ -1,3 +1,7 @@
-## [Quick Start](https://github.com/Vidabe/FantasyCalendar/wiki/Quick-Start)
+**[Quick Start](https://github.com/Vidabe/FantasyCalendar/wiki/Quick-Start)**
 
-## [Leap Years](https://github.com/Vidabe/FantasyCalendar/wiki/Leap-Years)
+
+***
+
+
+**[Leap Years](https://github.com/Vidabe/FantasyCalendar/wiki/Leap-Years)**
