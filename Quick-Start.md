@@ -63,4 +63,4 @@ Here is a full example
 \end{document}
 ```
 
-![The result can be seen here.](https://github.com/Vidabe/FantasyCalendar/blob/main/example-calendar-1.pdf)
+![](https://github.com/Vidabe/FantasyCalendar/blob/main/example-calendar-1.pdf)
