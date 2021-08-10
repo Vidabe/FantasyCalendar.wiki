@@ -39,6 +39,48 @@ Continuing with the last example:
 
 ```
 
-one may note the empty mandatory argument after the year. In this argument if-conditions can be set that
-allows you to change things depending on the date, weekday, etc.
+one may note the empty mandatory argument after the year. This arguments allows if conditions, if a certain weekday is
+reached, if we are beyond a certain date, etc. A better explanation can be found in the "pgfmanual" of the section "Calendar Library". The general syntax of the conditions is
 
+```
+if=(conditions)⟨code or options⟩ else ⟨else code or options⟩
+```
+(the else part is optional). A short example, if we want the end of the week to be colored red, one may write
+
+```
+\PrintFantasyCalendarYear{417}
+  {
+    if(end of week) [red]
+  }
+```
+which colors the text of each `end of week` to "red". Specific dates can also be checked:
+```
+\PrintFantasyCalendarYear{417}
+  {
+    if(end of week) [red]
+    if(Day-B) [blue]
+  }
+```
+Note that for *this* example, `end of week` and `Day-N` would be an equal condition. *But* if you were to add another
+day after "Day-N", said new day would be defined as the end of the week. 
+
+Some quick examples, first using the "else" branch:
+```
+\PrintFantasyCalendarYear{417}
+  {
+    if(end of week) [red] else [blue]
+  }
+```
+second coloring the box:
+```
+\PrintFantasyCalendarYear{417}
+  {
+    if(end of week) [red, box draw=red]
+  }
+```
+
+The following if-conditions are defined:
+* **`all`**  All tests are passed.
+* **`<Weekday name>`** Each weekday given `\FantasyCalendarAddDays` is a valid option.
+* **`equals`**`=<iso-date>` Check if the current date is equal to <iso-date> (year-month-day).
+* **`at least`**`=<iso-date>` Check if the current date is equal or later to <iso-date>
