@@ -69,3 +69,55 @@ It also takes a bit more time to compile the calendar.
 
 # Additional If conditions
 [If conditions](https://github.com/Vidabe/FantasyCalendar/wiki/If-Conditions) for moons are also available.
+`<Moon>` is the name of the moon given in `\NewFantasyMoon` without backslash. Each moon has the following 
+tests:
+* `<Moon>=`**`full-moon`**  Passes the test if `<Moon>` is a full-moon.
+* `<Moon>=`**`new-moon`**  Passes the test if `<Moon>` is a new-moon.
+* `<Moon>=`**`half-moon-1`**  Passes the test if `<Moon>` is waxing and between a full-moon and a new-moon.
+* `<Moon>=`**`half-moon-2`**  Passes the test if `<Moon>` is waning and between full and new-moon.
+* `<Moon>=`**`waxing`**  Passes the test if `<Moon>` is waxing. Note: I defined it so that a full-moon and a new-moon
+   are **not** included.
+* `<Moon>=`**`waning`**  See above.  Note: I defined it so that a new-moon and a full-moon
+   are **not** included.
+* `<Moon>=`**`waxing-crescent`**  See above.  Note: I defined it so that a full-moon and a half-moon
+   are **not** included.
+* `<Moon>=`**`waxing-gibbous`**  See above.
+* `<Moon>=`**`waning-crescent`**  See above.
+* `<Moon>=`**`waning-gibbous`**  See above.
+
+Examples: Color the date blue if either MoonA or MoonB is a full moon.
+
+```
+\PrintFantasyCalendarYear{417}
+  {
+    if (MoonA = full-moon) [blue]
+    if (MoonB = full-moon) [blue]
+  }
+```
+additionally, color the whole box grey if either moons is a new-moon:
+
+```
+\PrintFantasyCalendarYear{417}
+  {
+    if (MoonA = full-moon, MoonB = full-moon) [blue]
+    if (MoonA = new-moon, MoonB = new-moon) [white, box fill=gray]
+  }
+```
+
+## Tests for all moons
+
+But what hapens if you want to check if **all** moons are full at the same time? Have no fear! For you
+can use the if-condition `given-moons-are` which takes two arguments: a list of moons to be checked and
+the phase you want them to be. The syntax is thus a s follows: 
+```
+given-moons-are={<Moon-list>}{full/new/half-1/half-2}
+```
+For example
+```
+\PrintFantasyCalendarYear{418} %% <--- Changed year to 418
+  {
+    if (MoonA = full-moon, MoonB = full-moon) [blue]
+    if (MoonA = new-moon, MoonB = new-moon) [white, box fill=gray]
+    if (given-moons-are={MoonA,MoonB}{full}) [white, box fill=black]
+  }
+```
