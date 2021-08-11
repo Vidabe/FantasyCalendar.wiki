@@ -46,7 +46,9 @@ reached, if we are beyond a certain date, etc. A better explanation can be found
 ```
 if=(conditions)⟨code or options⟩ else ⟨else code or options⟩
 ```
-(the else part is optional). A short example, if we want the end of the week to be colored red, one may write
+(the else part is optional). `⟨code or options⟩` is best read in the "tikz" documentation. There is a lot of stuff
+you can do.
+A short example, if we want the end of the week to be colored red, one may write
 
 ```
 \PrintFantasyCalendarYear{417}
