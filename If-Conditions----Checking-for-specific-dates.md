@@ -79,8 +79,20 @@ second coloring the box:
   }
 ```
 
-The following if-conditions are defined:
+The following if conditions are predefined. `<reference-date>` can be either a date in ISO-Format (year-month-date)
+or in the "month-date" format. E.g. "2004-06-23" is the date in year 2004, month 6 ("06" and "6" are treated the same)
+on day 23. If only "06-23" is given, it is the 6th month on day 23 of any year. 
 * **`all`**  All tests are passed.
 * **`<Weekday name>`** Each weekday given `\FantasyCalendarAddDays` is a valid option.
-* **`equals`**`=<iso-date>` Check if the current date is equal to <iso-date> (year-month-day).
-* **`at least`**`=<iso-date>` Check if the current date is equal or later to <iso-date>
+* **`begin of week`** Is true if the current day is the first day of the week.
+* **`end of week`** Is true if the current day is the last day of the week.
+* **`equals`**`=<reference-date>` Check if the current date is equal to `<reference-date>` ("2004-06-23" checks specifiacilly if it is the 23rd of the 6th month in the year 2004. "06-23" or "6-23" checks if it is the 23rd day of the 6th month in any year).
+* **`at least`**`=<reference-date>` Check if the current date is equal or later to `<reference-date>`.
+* **`at most`**`=<reference-date>` Check if the the date is equal or before to `<reference-date>`.
+* **`between`**`=<start reference>` **`and`** `<end reference>`. 
+     Checks if the date is equal to `<start reference>`/`<end reference>` or between those two.
+* **`day of month`**`=<number>` Checks if the day of month is equal to `<number>`. By default `<number>` is `1`.
+* **`start of month`**` is the same as `day of month=1`
+* **`end of month`**`=<number>` Checks if the day of month is `<number>` starting from the end of month. 
+     `end of month = 1` tests if it is the last day of the month; `end of month=2` is true if it is the second to last day.
+
