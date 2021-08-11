@@ -68,4 +68,4 @@ It also takes a bit more time to compile the calendar.
 
 
 # Additional If conditions
-
+[If conditions](https://github.com/Vidabe/FantasyCalendar/wiki/If-Conditions) for moons are also available.
