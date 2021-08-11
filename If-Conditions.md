@@ -98,4 +98,8 @@ on day 23. If only "06-23" is given, it is the 6th month on day 23 of any year.
 * **`start of month`**` is the same as `day of month=1`
 * **`end of month`**`=<number>` Checks if the day of month is `<number>` starting from the end of month. 
      `end of month = 1` tests if it is the last day of the month; `end of month=2` is true if it is the second to last day.
+* **`leap year`**` is true if the current year is a leap year (is always false if no leap years are defined).
+* **`leap year day`**` is true if the current day only exists in a leap year (does only work for added days, not
+     subtracted days; is also always false if no leap years are defined).
+
 
