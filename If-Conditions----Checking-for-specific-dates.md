@@ -79,6 +79,8 @@ second coloring the box:
   }
 ```
 
+# Available if-conditions
+
 The following if conditions are predefined. `<reference-date>` can be either a date in ISO-Format (year-month-date)
 or in the "month-date" format. E.g. "2004-06-23" is the date in year 2004, month 6 ("06" and "6" are treated the same)
 on day 23. If only "06-23" is given, it is the 6th month on day 23 of any year. 
