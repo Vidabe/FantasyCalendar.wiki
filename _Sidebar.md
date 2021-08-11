@@ -3,5 +3,5 @@
 
 2. **[Leap Years](https://github.com/Vidabe/FantasyCalendar/wiki/Leap-Years)**
 
-
+3. **[If Conditions](https://github.com/Vidabe/FantasyCalendar/wiki/If-Conditions)**
 
