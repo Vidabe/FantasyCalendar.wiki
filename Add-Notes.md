@@ -102,3 +102,10 @@ or by
     if (Birthday) [red]
   }
 ```
+If you only want to change the size of Birthdays, use 
+```
+\PrintFantasyCalendarYear{417}
+  {
+    if (Birthday) [red, note yearly font=\large]
+  }
+```
