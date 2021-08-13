@@ -58,12 +58,12 @@ Those are automatically added to `\PrintFantasyCalendarYear`:
 \FantasyCalendarDateEntry{2-18}[Birthday]{As Birthday} %% yearly event in month 2, day 18
 \FantasyCalendarDateEntry{6-23}[Birthday]{Bs Birthday} %% yearly event in month 6, day 23
 \FantasyCalendarDateEntry{6-25}[Birthday]{Cs Birthday}
-\FantasyCalendarDateEntry{2-2}[Birthday]{Kings Birthday}
 \FantasyCalendarDateEntry{6-34}{Silvester}
 \FantasyCalendarDateEntry{1-1}{New Year}
 \FantasyCalendarDateEntry{3-3}{Harvestfestival}
 \FantasyCalendarOneTimeEntry{417-4-2}{Meteorite Impact} %% only added in year 417, month 4, day 2
-\FantasyCalendarOneTimeEntry{417-4-10}{Party died}
+\FantasyCalendarOneTimeEntry{417-3-3}{Party died.}
+\FantasyCalendarOneTimeEntry{417-4-10}{Party died again}
 
 
 \begin{document}
@@ -75,4 +75,3 @@ Those are automatically added to `\PrintFantasyCalendarYear`:
 
 \end{document}
 ```
-
