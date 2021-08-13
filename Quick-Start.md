@@ -82,14 +82,33 @@ The code region contains a lot of examples for e.g. [DnD5e](https://github.com/V
 
 
 ## Box customization
-The boxes try to use the whole space available in textwidth and textheight. The box width can be changed by the
-option `box width=dimension` (e.g. `box width=3cm`), the height by `box height=dimension` (e.g. `box height=2.5cm`). 
-To set both at once use `box size=dimension`. `dimension` can also be replaced by the key-word `fit`; using
-`box width=fit` tells the boxes to make use of the available textwidth; same goes for `box height=fit` (using available textheight); `box size=fit` is the same as `box height=fit, box width=fit` and is the default for `\PrintFantasyCalendarYear`. The option `box size` also allows the value `fit-square`; which tries to fit at least
-one of the dimensions to the available space and shrinks the other down in order to make square boxes. Example:
+### Size
+The boxes try to use the whole space available in textwidth and textheight by default (`box size=fit`). 
+Changing the box size manually can be achieved by the following options:
+```
+  /tikz/box width={<dimension>/fit}
+  /tikz/box height={<dimension>/fit}
+  /tikz/box size={<dimension>/fit/fit-square}
+```
+First changes only the width, second the height, the third option changes both height and width.
+The arguments can be either a `<dimension>` (2cm, 3in, etc.) or `fit` which tries to use the 
+available space. For `box size` another value is `fit-square` which is similar to the `fit`
+option, but sets the height and width of the box equal to the smallest length.
 
 ```
 \PrintFantasyCalendarYear[box size=fit-square]{417}{} %% Print year 417
 ```
 
 This can look a bit awkward so it isn't the default.
+
+### Colour and drawing
+Adding colour ot changing the box itself can be achieved by
+```
+  /tikz/box draw={<colour/tikz option>}
+  /tikz/box fill={<colour/tikz option>}
+```
+with `<colour/tikz option>` being a color (red, blue, green, etc.) or some valid tikz option. E.g.
+making the rectangle red and filling it gray is possible by
+```
+\PrintFantasyCalendarYear[box draw={red}, box fill={gray}]{417}{} %% Print year 417
+```
