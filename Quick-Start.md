@@ -26,11 +26,19 @@ here is an example:
 \FantasyCalendarAddDays{Day-A, Day-B, ..., Day-N} %% First weekday is called 'Day-A', second is 'Day-B', etc.
 ```
 
-The easiest way to print a whole year is to use `\PrintFantasyCalendarYear[optional arguments]{year}{optional-if-statements}`. 
+The easiest way to print a whole year is to use 
+```
+\PrintFantasyCalendarYear[optional arguments]{<year>}{optional-if-statements}
+```
+where `<year>` can either be a number ("417", "3", etc.) or two numbers separated by `to` (`417 to 418`)
 To print the whole year 417 just write
 
 ```
    \PrintFantasyCalendarYear{417}{} %% Print year 417
+```
+To print a range of years do 
+```
+   \PrintFantasyCalendarYear{417 to 419}{} %% Print year 417 to 419
 ```
 
 Here is a full example
