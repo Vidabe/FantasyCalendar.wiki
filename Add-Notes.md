@@ -75,3 +75,30 @@ Those are automatically added to `\PrintFantasyCalendarYear`:
 
 \end{document}
 ```
+# Customization
+
+Changing the font of the notes is possible with the following tikz-keys (for all notes, for yearly notes only
+and for onetime notes only):
+```
+  /tikz/note font=<code>
+  /tikz/note yearly font =<code>
+  /tikz/note onetime font =<code>
+```
+where `<code>` can be e.g. a font changing command. 
+Default for `note font` is `\small`, default for `note yearly font` is `\sffamily`.
+
+Example: You would like to change the size of all notes to `\large`. This can be either done by
+```
+\PrintFantasyCalendarYear[note font=\large]{417}
+  {
+    if (Birthday) [red]
+  }
+```
+or by 
+```
+\tikzset{note font=\large} %% Has an effect on all \PrintFantasyCalendarYear afterwards.
+\PrintFantasyCalendarYear{417}
+  {
+    if (Birthday) [red]
+  }
+```
