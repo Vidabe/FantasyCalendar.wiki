@@ -15,3 +15,5 @@ options are the same.
    1. **[Moons](https://github.com/Vidabe/FantasyCalendar/wiki/Moons)**
    1. **[Adding Notes](https://github.com/Vidabe/FantasyCalendar/wiki/Add-Notes)**
    1. **[Examples](https://github.com/Vidabe/FantasyCalendar/wiki/Examples)**
+
+1. [Resources and Options](https://github.com/Vidabe/FantasyCalendar/wiki/Resources-and-Options)
