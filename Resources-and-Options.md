@@ -30,7 +30,26 @@ and needs to be put into a `tikzpicture` environment:
 ### Specifying the date
 Specifying the date to be printed is available via the following options:
 
+```
+  /tikz/dates  = <start date> to <end date>
+  /tikz/months = <year-month start> to <year-month end>
+  /tikz/months = <year-month start> to <year-month end>
+  /tikz/month  = <year-month>
+  /tikz/year   = <year>
+```
+
 *  `/tikz/dates = <start date> to <end date>` Here `<start date>` and `<end date>` need to be of the iso format "year-month-day", e.g. ("2006-01-01 to 2006-05-01"), but you can replace the month or day by `last`. E.g. "2006-last-1" specifies the the first day of the last month in 2006. "2006-last-last" specifies the last day of the last month in 2006.
 *  `/tikz/months = <year-month start> to <year-month end>`. Similar to `<start date>` and `<end date>`, except that the day is not given. So, "months=2006-01 to 2006-05" is a shortcut for `dates=2006-01-1 to 2006-05-last`.
 *  `/tikz/month = <year-month>`. Example,`month=2006-9` is a shortcut for `dates=2006-9-1 to 2006-9-last`.
 *  `/tikz/year = <year>`. Says that a whole year is to be printed. A shortcut for `dates=<year>-1-1 to <year>-last-last`.
+
+### Calendar types
+There are two predefined types of calendars: `week list` and `month list`. For `\PrintFantasyCalendarYear` `week list` is 
+used.
+
+## Box sizes
+```
+  tikz/box width  = <dimension/fit>
+  tikz/box height = <dimension/fit>
+  tikz/box size   = <dimension/fit/fit-square>
+```
