@@ -27,6 +27,8 @@ and needs to be put into a `tikzpicture` environment:
 * `at (<coordinate>)` see also the tikz documentation.
 * `if (<date condition>) <options or commands>` optionally followed by `else <else option or command>`.
 
+
+
 ### Specifying the date
 Specifying the date to be printed is available via the following options:
 
@@ -47,9 +49,25 @@ Specifying the date to be printed is available via the following options:
 There are two predefined types of calendars: `week list` and `month list`. For `\PrintFantasyCalendarYear` `week list` is 
 used.
 
-## Box sizes
+Example: `\tikz\PrintFantasycalendarBase[months=2001-1to2001-2, week list];`
+
+## Box size and box draw/fill
+Setting the size of the box can be done with these options. The first set the width, the second the height and the last both box dimension at once. `<dimension>` is any valid TeX-dimension (e.g. `2cm`, `1in`, etc.). Instead one can also use `fit` which tries to fit the box the box width or height respective (note: 
+`fit` pretty mich only works with `week list`). For `box size` one can also use `fit-square` which is similar to `fit`,
+but creates squared boxes.
 ```
   tikz/box width  = <dimension/fit>
   tikz/box height = <dimension/fit>
   tikz/box size   = <dimension/fit/fit-square>
 ```
+Setting the size is not enough, one also needs to specify that a box is to be drawn at all! Drawing or filling the box
+can be done with the following commands:
+```
+  tikz/box draw  = <colour/tikz option>
+  tikz/box fill = <colour/tikz option >
+```
+
+E.g. setting the box size (height and width) to 3cm, drawing a black border and filling box itself red can be done via
+`\tikz\PrintFantasycalendarBase[month=2001-1, week list, box size=3cm, box draw = black, box fill = red];`
+
+
