@@ -51,7 +51,7 @@ used.
 
 Example: `\tikz\PrintFantasycalendarBase[months=2001-1to2001-2, week list];`
 
-## Box size and box draw/fill
+## Box size, draw, fill and sep
 Setting the size of the box can be done with these options. The first set the width, the second the height and the last both box dimension at once. `<dimension>` is any valid TeX-dimension (e.g. `2cm`, `1in`, etc.). Instead one can also use `fit` which tries to fit the box the box width or height respective (note: 
 `fit` pretty mich only works with `week list`). For `box size` one can also use `fit-square` which is similar to `fit`,
 but creates squared boxes.
@@ -63,11 +63,23 @@ but creates squared boxes.
 Setting the size is not enough, one also needs to specify that a box is to be drawn at all! Drawing or filling the box
 can be done with the following commands:
 ```
-  tikz/box draw  = <colour/tikz option>
-  tikz/box fill = <colour/tikz option >
+  tikz/box draw = <colour/tikz option>
+  tikz/box fill = <colour/tikz option>
 ```
 
 E.g. setting the box size (height and width) to 3cm, drawing a black border and filling box itself red can be done via
 `\tikz\PrintFantasycalendarBase[month=2001-1, week list, box size=3cm, box draw = black, box fill = red];`
 
+Inner and outer sep of the boxes can be controlled by the following options (`<dimension>` is again a valid TeX-dimension). The `inner` seperation is the distance between box and Text inside; `outer` denotes the distance between boxes. 
+```
+  tikz/box inner xsep = <dimension>        (initially set to 2pt)
+  tikz/box inner ysep = <dimension>        (initially set to 2pt)
+  tikz/box inner sep  = <dimension>
+  tikz/box outer xsep = <dimension>        (initially set to 0pt)
+  tikz/box outer ysep = <dimension>        (initially set to 0pt)
+  tikz/box outer sep  = <dimension>
+```
+
+Example: Make it so that there is a small distance between each box: 
+`\tikz\PrintFantasycalendarBase[month=2001-1, week list, box size=fit-square, box draw = black, box outer sep=5pt];`
 
