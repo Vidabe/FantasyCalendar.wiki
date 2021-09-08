@@ -83,3 +83,88 @@ Inner and outer sep of the boxes can be controlled by the following options (`<d
 Example: Make it so that there is a small distance between each box: 
 `\tikz\PrintFantasycalendarBase[month=2001-1, week list, box size=fit-square, box draw = black, box outer sep=5pt];`
 
+## Text alignment
+The text inside each box can be aligned vertical and ragged. This is controlled *via*
+```
+tikz/box vertical = <top or t/center or c/bottom or b>
+tikz/box ragged = <left/center/right>
+```
+
+E.g. you want the text to be aligned on the bottom on the box and flushed left:
+`\tikz\PrintFantasycalendarBase[month=2001-1, week list, box size=fit-square, box draw = black, box vertical=bottom, box ragged=left];`
+
+
+## Scopes
+The scope is pretty much equal to the one in tikz's calendar code (got figure) with one or two addons. The structure is the following:
+ 1. execute before day scope
+ 1. begin scope
+    1. execute at begin day scope
+    1. execute if-conditions
+    1. draw box
+    1. execute after box scope
+    1. draw day (note, the box is drawn before the day!)
+    1. execute at end day scope
+ 1. end scope
+ 1. execute after day scope
+
+Like in the `calendar` library, code in `execute before day scope` and `execute after day scope` is executed outside a
+scope, thus carrying over to the next days. Everything inside the scope only has effects until the end of the scope.
+The respective tikz options are (in order of appearance and execution):
+```
+tikz/execute before day scope   = {<code>}
+tikz/execute at begin day scope = {<code>}
+tikz/execute after box scope    = {<code>}
+tikz/execute at end day scope   = {<code>}
+tikz/execute after box scope    = {<code>}
+```
+
+
+## Controlling the calendar
+### Changing the spacing
+
+Spacing between days (and also boxes) is controlled *via* `day xshift` and `day yshift`.
+Spacing between months is controlled by `month xshift` and `month yshift`. 
+```
+tikz/day xshift   = <dimension>
+tikz/day yshift   = <dimension>
+tikz/month xshift = <dimension>
+tikz/month yshift = <dimension>
+```
+Note that
+setting `box size` (and `box width/height`) changes `day xshift` and `day yshift`.
+
+### Adding moons
+If moons are defined (see [Tutorial: Moons](https://github.com/Vidabe/FantasyCalendar/wiki/Moons)) you need to tell the calendar that you want to print them. This is
+done by
+```
+tikz/add moons = <true/false>
+```
+
+### Changing the appearance of each day
+
+```
+/tikz/day code = <code>
+```
+This option essentially prints the day. You may change it, but it is probably better if you do not
+(unless you now the code behind it) as I use a more modified version of the tikz' one.
+
+```
+/tikz/day font = <code>
+```
+`code` is executed before the text of each day is printed. Example, if you want to 
+have a sans-serif font for your day use can use `day font=\sffamily`.
+
+```
+/tikz/day text = <code>       (initialliy: \%d-)
+```
+Defines the text to be printed for each day. (Note that changing this does *not*
+override moons and notes.) 
+
+Example: Add an "x-" before each day number:
+`\tikz\PrintFantasycalendarBase[month=2001-1, week list, box size=fit-square, box draw = black, day text={x-\%d-}, ];`.
+
+### Weekday texts and fonts
+```
+/tikz/weekday font = <code>
+/tikz/weekday text = <code>
+```
