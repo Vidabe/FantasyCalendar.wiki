@@ -94,6 +94,18 @@ E.g. you want the text to be aligned on the bottom on the box and flushed left:
 `\tikz\PrintFantasycalendarBase[month=2001-1, week list, box size=fit-square, box draw = black, box vertical=bottom, box ragged=left];`
 
 
+## Adding month and weekday labels
+
+```
+tikz/weekday label above
+```
+This option is only tested for `week list`. Prints the name of the respective weekday above each column.
+
+
+```
+/tikz/month label above centered
+```
+
 ## Scopes
 The scope is pretty much equal to the one in tikz's calendar code (got figure) with one or two addons. The structure is the following:
  1. execute before day scope
