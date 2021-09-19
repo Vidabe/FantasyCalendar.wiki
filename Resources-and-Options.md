@@ -103,8 +103,18 @@ This option is only tested for `week list`. Prints the name of the respective we
 
 
 ```
+/tikz/month label left
+/tikz/month label left vertical
+/tikz/month label right
+/tikz/month label right vertical
 /tikz/month label above centered
+/tikz/month label above left
+/tikz/month label above right
 ```
+
+Adds a month label to the current calendar to the respective position.
+
+
 
 ## Scopes
 The scope is pretty much equal to the one in tikz's calendar code (got figure) with one or two addons. The structure is the following:
@@ -177,6 +187,65 @@ Example: Add an "x-" before each day number:
 
 ### Weekday texts and fonts
 ```
+/tikz/weekday text = <code>        (initially: \%wt)
 /tikz/weekday font = <code>
-/tikz/weekday text = <code>
+/tikz/weekday code = <code>
 ```
+Sets the text or font or code (which prints text and font) of weekdays to `<code>`.
+
+### Month texts and fonts
+
+```
+/tikz/month code = <code>  
+/tikz/month text = <code>                 (initially: <add year to month-hook> \%mt <## month add number-hook> <add year to month-hook>
+/tikz/month font = <code>                 (initially: \Large\bfseries)
+/tikz/month add number = <code>
+/tikz/add year to month = <left/right>    (default: left)
+```
+`month code/text/font` behave the same as `day code/text/font`. `month code` is by default `\%mt` plus some hooks,
+but using this option is no problem, it will just overwrite the hooks for `month add number` and `add year to month`
+which you can add by hand.
+
+`month add number` adds `<code>` after `\%mt`. In `\PrintFantasyCalendarYear` this option is set to
+`month add number={\space[\%m0]}` in order to add the month-number is brackets to the name of the month.
+
+`add year to month` adds `\%y0` to either the left or right side of `\%mt`.
+
+
+## Shorthands
+
+**Print days**
+* `d-` prints the current day in the shortest possible form.
+* `d=` prints the current day in the shortest possible form, but adds an invisible space for alignment.
+* `d0` print the current day in a n-digit presentation with n being the maximum number of digits days can have.
+
+**Print months**
+* `m-` print the current month in the shortest possible form.
+* `m=` see `d=`.
+* `m0` see `d0`.
+* `mt` prints the name of the current month.
+
+**Print years**
+* `y-` print the current year in the shortest possible form.
+* `y=` same as `y-`.
+* `y0` same as `y-`.
+
+**Print weekday**
+* `w-` prints the current weekday (warning: the last day of the week is numbered as `0`. The first day of the week is at `1`).
+* `wt` print the name of the current weekday.
+
+**Print current ordinal day**
+* `o-` prints the current ordinal day number (note: this is the number from the first day of year 0 to now)
+* `o=` same as `o-`
+* `o0` same as `o0`
+
+**Print the ordinal day from the start of the year**
+* `s-` prints the running day from the start of the year
+* `s=` same as `s-`
+* `s0` same as `s-`
+
+**Print  weeknumber**
+* `k-` prints the current weeknumber in the shortest possible form.
+* `k=` see `d=`
+* `k0` see `d0`
+
