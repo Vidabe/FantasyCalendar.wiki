@@ -1,6 +1,9 @@
 Like mentioned many times, this code is a more extended copy of tikz's calendar library 
 (whose documentation you can find [here on CTAN](https://mirror.easyname.at/ctan/graphics/pgf/base/doc/pgfmanual.pdf). Nonetheless, some changes were made or some stuff was added and I think its best to document some stuff.
 
+
+
+
 # Calendar Commands
 ### Printing the whole year
 I think the most useful calendar command is `\PrintFantasyCalendarYear` which was already introduced in 
@@ -249,3 +252,22 @@ which you can add by hand.
 * `k=` see `d=`
 * `k0` see `d0`
 
+## Public functions and variables
+
+Here some public variables:
+* `\fantasybaseordinalint` stores the current ordinal.
+* `\fantasybaseyear` stores the current year
+* `\fantasybasemonth` stores the current month
+* `\fantasybaseday` stores the current day
+* `\fantasybaseweekday` stores the current weekday
+* `\fantasybaseweeknumber` stores the current weeknumber
+* `\fantasybaseleapyear` is 1 if the current year is a leap year; 0 else.
+
+And here some functions:
+* `\bfcalisotoordinal{<iso-date>}{<integer variable>}` Converts an iso-date to an ordinal number and stores it in `<integer variable>` (note: `<integer variable>` is defined by e.g. `\int_new:N` or `\newcount`).
+* `\bfcalordinaltodate{<ordinal-number>}{<year token variable>}{<month token variable >}{<day token variable>}`. Converts the `<ordinal number>` into the year, month and day and stores them into their respective variable (def'ed by e.g. `\tl_new:N` or technically also a `\newcommand`).
+* `\bfcalprintdaystilstartofyear{<year>}` prints the number of days till the start of `<year>`.
+* `\bfcalordinaltoweekday{<ordinal-number>} Converts the `<ordinal-number>` into the weekday. `1` is the first day of the week, `2` the second, etc. Attention: The last day of the week is denoted by `0`.
+* `\bfcalnumbertominimumdigits{<number>}{<digits>}. `<digits>` is an integer. `<number>` is printed to have at least `<digits>` digits.
+* `\bfcalnumbertominimumdigitsspace{<number>}{<digits>}` same as before, but adds invisible space instead of `0`.
+* `\bfcalnumbertominimumdigitsbase{<number>}{<digits>}{<text>}`. Same as before, but fills the space with `<text>`.
